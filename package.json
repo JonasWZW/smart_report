@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "dependencies": {
+    "echarts": "^5.5.1"
+  }
+}

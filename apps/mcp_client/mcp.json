@@ -1,0 +1,29 @@
+{
+  "mcpServers": {
+    "attack_analysis": {
+      "type": "http",
+      "url": "http://127.0.0.1:9101/mcp",
+      "description": "攻击事件、攻击趋势、攻击源、受攻击资产、攻击类型和地域分布数据获取能力。"
+    },
+    "asset_risk": {
+      "type": "http",
+      "url": "http://127.0.0.1:9102/mcp",
+      "description": "资产画像、资产风险排行、外部暴露、关键资产清单和业务资产分布数据获取能力。"
+    },
+    "vulnerability_management": {
+      "type": "http",
+      "url": "http://127.0.0.1:9103/mcp",
+      "description": "漏洞概览、漏洞等级分布、漏洞风险资产、修复状态、可利用漏洞和漏洞趋势数据获取能力。"
+    },
+    "alert_response": {
+      "type": "http",
+      "url": "http://127.0.0.1:9104/mcp",
+      "description": "告警概览、告警趋势、告警状态、告警规则排行、未处理告警和事件响应指标数据获取能力。"
+    },
+    "compliance_posture": {
+      "type": "http",
+      "url": "http://127.0.0.1:9105/mcp",
+      "description": "安全评分、基线检查、策略违规、部门风险、合规差距和安全 KPI 数据获取能力。"
+    }
+  }
+}

@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>智能报表智能体 - 静态原型</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-card">
+          <div class="brand-mark">SR</div>
+          <div>
+            <p class="eyebrow">Smart Report Agent</p>
+            <h1>智能报表智能体</h1>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="主导航">
+          <button class="nav-item active" data-page="capability">
+            <span class="nav-kicker">01</span>
+            <span>
+              <strong>能力广场</strong>
+              <small>Atomic Registry：管理原子能力</small>
+            </span>
+          </button>
+          <button class="nav-item" data-page="studio">
+            <span class="nav-kicker">02</span>
+            <span>
+              <strong>调试工作台</strong>
+              <small>验证执行链路并沉淀 One-shot</small>
+            </span>
+          </button>
+          <button class="nav-item" data-page="outline">
+            <span class="nav-kicker">03</span>
+            <span>
+              <strong>大纲管理</strong>
+              <small>章节要求与数据块蓝图</small>
+            </span>
+          </button>
+          <button class="nav-item" data-page="report">
+            <span class="nav-kicker">04</span>
+            <span>
+              <strong>生成报告</strong>
+              <small>逐章生成 + 最终组装</small>
+            </span>
+          </button>
+          <button class="nav-item" data-page="dashboard">
+            <span class="nav-kicker">05</span>
+            <span>
+              <strong>大屏编排</strong>
+              <small>二期预留的大屏组合视图</small>
+            </span>
+          </button>
+        </nav>
+
+        <section class="sidebar-panel">
+          <p class="panel-title">当前模式</p>
+          <div class="mode-chip">Mock Data Only</div>
+          <ul class="meta-list">
+            <li>最近 One-shot 8 个</li>
+            <li>可执行 Outline 3 份</li>
+            <li>活动 ReportJob 1 个</li>
+          </ul>
+        </section>
+
+      </aside>
+
+      <main class="main-shell">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Web Information Architecture Prototype</p>
+            <h2 id="page-title">能力广场</h2>
+          </div>
+          <div class="topbar-actions">
+            <label class="search-box">
+              <span>搜索</span>
+              <input type="text" value="月度安全运营报告" aria-label="搜索" />
+            </label>
+            <div class="status-pill status-pill-accent">Mock</div>
+            <div class="status-pill">2026-04-27</div>
+          </div>
+        </header>
+
+        <section class="page active" id="page-capability">
+          <div class="hero-grid">
+            <article class="hero-card hero-card-large">
+              <p class="eyebrow">能力目录</p>
+              <h3>能力广场展示系统可直接调用的原子能力</h3>
+              <p>
+                原子能力包含数据获取能力和图形渲染能力。数据获取能力来自业务注册的 MCP server，图形渲染能力负责把 DataFrame 转成可落地的图表素材。
+              </p>
+              <div class="hero-actions">
+                <button class="primary-btn" data-jump="studio">去调试一个执行链路</button>
+                <button class="ghost-btn" data-copy-prompt="查询最近7天被攻击最多的Top5设备，然后基于这些资产查询资产风险和未修复高危漏洞，最后给出处置优先级建议。">
+                  复制示例问法
+                </button>
+              </div>
+            </article>
+            <article class="hero-card">
+              <p class="stat-label">原子能力</p>
+              <strong class="stat-value">6</strong>
+              <p class="stat-copy">5 个数据获取域 + 1 个图形渲染能力。</p>
+            </article>
+            <article class="hero-card">
+              <p class="stat-label">沉淀类别</p>
+              <strong class="stat-value">3</strong>
+              <p class="stat-copy">查询模板、分析流程、报表数据块，后续可作为 one-shot 重放。</p>
+            </article>
+          </div>
+
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Atomic & One-shot</p>
+              <h3>能力地图</h3>
+            </div>
+            <div class="segmented-control">
+              <button class="segment active" data-capability-tab="built_in">原子能力</button>
+              <button class="segment" data-capability-tab="derived">沉淀能力</button>
+            </div>
+          </div>
+
+          <div class="capability-layout">
+            <section class="panel">
+              <div class="panel-head">
+                <h4 id="capability-list-title">数据能力清单</h4>
+                <span class="muted-note">点击右侧查看详情</span>
+              </div>
+              <div class="card-stack" id="capability-list"></div>
+            </section>
+
+            <section class="panel panel-detail">
+              <div class="panel-head">
+                <h4 id="capability-detail-title">能力详情</h4>
+                <span class="status-pill status-pill-soft" id="capability-detail-tag">趋势</span>
+              </div>
+              <div class="detail-block">
+                <p id="capability-detail-desc"></p>
+              </div>
+              <div class="detail-grid">
+                <div>
+                  <h5>适用场景</h5>
+                  <ul id="capability-detail-scenes" class="bullet-list"></ul>
+                </div>
+                <div>
+                  <h5>能力项 / Tools</h5>
+                  <ul id="capability-detail-fields" class="bullet-list"></ul>
+                </div>
+                <div>
+                  <h5>示例问法</h5>
+                  <ul id="capability-detail-prompts" class="bullet-list"></ul>
+                </div>
+                <div>
+                  <h5>输入输出约束</h5>
+                  <ul id="capability-detail-shapes" class="bullet-list"></ul>
+                </div>
+                <div>
+                  <h5>常见参数</h5>
+                  <ul id="capability-detail-required" class="bullet-list"></ul>
+                </div>
+                <div>
+                  <h5>调用方式</h5>
+                  <ul id="capability-detail-runtime" class="bullet-list"></ul>
+                </div>
+              </div>
+              <div class="detail-action-row">
+                <button class="primary-btn" data-jump="studio">拿这个能力去调试</button>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="page" id="page-studio">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Core Workspace</p>
+              <h3>调试工作台</h3>
+            </div>
+            <div class="toolbar-inline">
+              <span class="status-pill status-pill-soft">AI Enabled</span>
+              <span class="status-pill">会话 #A-2048</span>
+            </div>
+          </div>
+
+          <div class="studio-flow">
+            <section class="panel studio-query-panel">
+              <div class="panel-head">
+                <h4>查询需求</h4>
+                <span class="muted-note">输入问题后，由 Planner 自动选择能力域和工具</span>
+              </div>
+              <label class="prompt-box">
+                <span>查询/聊天需求</span>
+                <textarea id="prompt-input" rows="5">查询最近7天被攻击最多的Top5设备，然后基于这些资产查询资产风险和未修复高危漏洞，最后给出处置优先级建议。</textarea>
+              </label>
+
+              <div class="filter-grid">
+                <label>
+                  <span>执行模式</span>
+                  <select id="time-range-select">
+                    <option>Plan + Execute</option>
+                    <option>ReAct 单域调试</option>
+                    <option>仅生成计划</option>
+                  </select>
+                </label>
+                <label>
+                  <span>结果用途</span>
+                  <select id="output-pref-select">
+                    <option>调试验证</option>
+                    <option>报表章节</option>
+                    <option>One-shot 沉淀</option>
+                  </select>
+                </label>
+                <label>
+                  <span>最终分析</span>
+                  <select id="analysis-style-select">
+                    <option>生成分析和建议</option>
+                    <option>只返回数据摘要</option>
+                    <option>不生成</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="action-row">
+                <button class="primary-btn" id="run-workbench">发送查询</button>
+                <button class="ghost-btn" id="data-only-workbench">只生成计划</button>
+                <button class="ghost-btn" id="analysis-only-workbench">重跑分析</button>
+                <button class="ghost-btn" id="reset-workbench">清空重来</button>
+              </div>
+            </section>
+
+            <div class="studio-trace-layout">
+              <section class="panel">
+                <div class="panel-head">
+                  <h4>执行计划</h4>
+                  <span class="muted-note">按步骤查看当前执行链路</span>
+                </div>
+                <div class="execution-steps" id="execution-steps"></div>
+              </section>
+
+              <section class="panel">
+                <div class="panel-head">
+                  <h4>当前步骤详情</h4>
+                  <span class="muted-note">工具、参数、依赖和返回摘要</span>
+                </div>
+                <div id="step-detail"></div>
+              </section>
+            </div>
+
+            <div class="studio-result-layout">
+              <section class="panel studio-result">
+                <div class="panel-head">
+                  <h4>结果</h4>
+                  <span class="muted-note" id="result-status-copy">执行链路可沉淀为 one-shot</span>
+                </div>
+                <div class="segmented-control segmented-control-tight">
+                  <button class="segment active" data-result-tab="combined">最终结果</button>
+                  <button class="segment" data-result-tab="data">数据详情</button>
+                  <button class="segment" data-result-tab="chart">图表效果</button>
+                  <button class="segment" data-result-tab="analysis">分析建议</button>
+                </div>
+
+                <div class="result-pane active" id="result-combined"></div>
+                <div class="result-pane" id="result-data"></div>
+                <div class="result-pane" id="result-chart"></div>
+                <div class="result-pane" id="result-analysis"></div>
+              </section>
+
+              <aside class="panel studio-save-panel">
+                <div class="panel-head">
+                  <h4>沉淀</h4>
+                  <span class="muted-note">保存稳定链路</span>
+                </div>
+                <div class="recipe-preview-card" id="recipe-preview-card"></div>
+                <div class="action-row action-row-tight">
+                  <button class="ghost-btn" id="swap-chart-btn">展开全部步骤</button>
+                  <button class="ghost-btn" id="make-formal-btn">重写建议</button>
+                  <button class="primary-btn" id="save-result-btn">沉淀为 One-shot</button>
+                </div>
+
+                <details class="resource-drawer">
+                  <summary>可用原子能力与最近 One-shot</summary>
+                  <div class="assist-group">
+                    <h5>可调用原子能力</h5>
+                    <div class="mini-card-list" id="studio-abilities"></div>
+                  </div>
+                  <div class="assist-group">
+                    <h5>沉淀能力类别</h5>
+                    <div class="choice-chip-row" id="studio-chart-choices"></div>
+                  </div>
+                  <div class="assist-group">
+                    <h5>最近保存的 One-shot</h5>
+                    <div class="mini-card-list" id="studio-saved-results"></div>
+                  </div>
+                </details>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" id="page-outline">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Outline Blueprint</p>
+              <h3>大纲管理</h3>
+            </div>
+            <div class="toolbar-inline">
+              <button class="primary-btn" id="ai-outline-btn">AI 生成大纲草稿</button>
+              <button class="ghost-btn" id="duplicate-outline-btn">复制当前大纲</button>
+            </div>
+          </div>
+
+          <div class="outline-shell">
+            <section class="panel outline-overview">
+              <div class="panel-head">
+                <h4>当前大纲</h4>
+                <span class="status-pill status-pill-soft" id="outline-status">可执行</span>
+              </div>
+              <div class="outline-select-row">
+                <label>
+                  <span>选择大纲</span>
+                  <select id="outline-select"></select>
+                </label>
+                <div class="outline-meta-card">
+                  <span>目标读者</span>
+                  <strong id="outline-audience">管理层 / 安全运营负责人</strong>
+                </div>
+                <div class="outline-meta-card">
+                  <span>章节</span>
+                  <strong id="outline-chapter-count">5</strong>
+                </div>
+                <div class="outline-meta-card">
+                  <span>能力域</span>
+                  <strong id="outline-domain-count">4</strong>
+                </div>
+              </div>
+              <p class="outline-goal" id="outline-goal"></p>
+            </section>
+
+            <div class="outline-editor-layout">
+              <section class="panel">
+                <div class="panel-head">
+                  <h4>章节列表</h4>
+                  <span class="muted-note">选择章节查看详情</span>
+                </div>
+                <div class="action-row action-row-tight">
+                  <button class="ghost-btn" id="outline-add-chapter">新增章节</button>
+                  <button class="ghost-btn" id="outline-move-up">上移</button>
+                  <button class="ghost-btn" id="outline-move-down">下移</button>
+                </div>
+                <div class="chapter-list" id="chapter-list"></div>
+              </section>
+
+              <section class="panel">
+                <div class="panel-head">
+                  <h4>当前章节</h4>
+                  <span class="muted-note" id="chapter-index-copy">选择章节查看要求与产物</span>
+                </div>
+                <div class="chapter-detail" id="chapter-detail"></div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" id="page-report">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Report Generation</p>
+              <h3>生成报告</h3>
+            </div>
+            <div class="toolbar-inline">
+              <span class="status-pill">大纲驱动</span>
+              <span class="status-pill status-pill-soft">逐章生成</span>
+            </div>
+          </div>
+
+          <div class="report-layout">
+            <aside class="panel">
+              <div class="panel-head">
+                <h4>生成配置</h4>
+                <span class="muted-note">先预检能力覆盖，再启动执行</span>
+              </div>
+              <div class="form-stack">
+                <label>
+                  <span>选择大纲</span>
+                  <select id="report-outline-select"></select>
+                </label>
+                <label>
+                  <span>时间范围</span>
+                  <select>
+                    <option>2026-04-01 ~ 2026-04-30</option>
+                    <option>2026-03-01 ~ 2026-03-31</option>
+                  </select>
+                </label>
+                <label>
+                  <span>输出风格</span>
+                  <select>
+                    <option>管理层汇报</option>
+                    <option>客户交付</option>
+                    <option>内部运营</option>
+                  </select>
+                </label>
+                <label>
+                  <span>图表策略</span>
+                  <select>
+                    <option>自动推荐，失败降级表格</option>
+                    <option>只输出文字和表格</option>
+                    <option>优先复用已沉淀图表模板</option>
+                  </select>
+                </label>
+              </div>
+              <div class="check-stack">
+                <label><input type="checkbox" checked /> 逐章执行前做能力覆盖预检</label>
+                <label><input type="checkbox" checked /> 允许空数据章节降级</label>
+                <label><input type="checkbox" checked /> 启用最终总结与建议</label>
+              </div>
+              <div class="preflight-box" id="preflight-box"></div>
+              <div class="action-row">
+                <button class="primary-btn" id="generate-report-btn">预检查并生成</button>
+                <button class="ghost-btn" id="export-report-btn">导出文档</button>
+              </div>
+            </aside>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h4>执行进度</h4>
+                <span class="muted-note">计划、取数、分析、渲染、组装</span>
+              </div>
+              <div class="job-meta-card" id="job-meta-card"></div>
+              <div class="progress-band">
+                <div class="progress-fill" id="report-progress-fill"></div>
+              </div>
+              <div class="report-stage-list" id="report-stage-list"></div>
+              <div class="chapter-progress-list" id="report-chapter-list"></div>
+            </section>
+
+            <aside class="panel">
+              <div class="panel-head">
+                <h4>报告输出预览</h4>
+                <span class="muted-note">章节产物 + 最终文档对象</span>
+              </div>
+              <div class="report-preview" id="report-preview"></div>
+              <div class="action-row action-row-tight">
+                <button class="ghost-btn" id="repair-chapter-btn">去调试本章</button>
+                <button class="ghost-btn" id="rewrite-analysis-btn">重写最终建议</button>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="page" id="page-dashboard">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Phase Two Preview</p>
+              <h3>大屏编排</h3>
+            </div>
+            <div class="toolbar-inline">
+              <span class="status-pill status-pill-soft">Preview Only</span>
+            </div>
+          </div>
+
+          <div class="dashboard-layout">
+            <aside class="panel">
+              <div class="panel-head">
+                <h4>组件素材库</h4>
+                <span class="muted-note">来源于调试工作台保存结果</span>
+              </div>
+              <div class="mini-card-list" id="dashboard-components"></div>
+            </aside>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h4>大屏画布</h4>
+                <span class="muted-note">拖拽编排的静态预览</span>
+              </div>
+              <div class="dashboard-canvas" id="dashboard-canvas"></div>
+            </section>
+
+            <aside class="panel">
+              <div class="panel-head">
+                <h4>属性设置</h4>
+                <span class="muted-note">静态配置演示</span>
+              </div>
+              <div class="property-sheet">
+                <label>
+                  <span>大屏标题</span>
+                  <input type="text" value="安全运营智能大屏" />
+                </label>
+                <label>
+                  <span>刷新频率</span>
+                  <select>
+                    <option>5 分钟</option>
+                    <option>15 分钟</option>
+                    <option>30 分钟</option>
+                  </select>
+                </label>
+                <label>
+                  <span>主题风格</span>
+                  <select>
+                    <option>米白 + 深青</option>
+                    <option>浅灰 + 锈红</option>
+                  </select>
+                </label>
+                <div class="info-box">
+                  一期阶段可先保留这个静态页面，用来演示调试工作台产物如何进入大屏场景。
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

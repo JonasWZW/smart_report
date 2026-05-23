@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Render Debug Workbench</title>
+    <link rel="stylesheet" href="./render-debug.css" />
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar">
+        <div>
+          <h1>Render Debug Workbench</h1>
+          <p>用于调试渲染链路：上游 DataResult -> 选图 -> OptionPatch -> ChartOption</p>
+        </div>
+        <a class="ghost-link" href="./index.html">返回主界面</a>
+      </header>
+
+      <section class="panel">
+        <h2>请求输入</h2>
+        <div class="form-grid">
+          <label class="field">
+            <span>API Base URL</span>
+            <input id="api-base-url" type="text" value="http://127.0.0.1:8000" />
+          </label>
+          <label class="field">
+            <span>输出偏好</span>
+            <select id="output-preference">
+              <option value="自动">自动</option>
+              <option value="表格">表格</option>
+              <option value="仅数据">仅数据</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Prompt</span>
+          <textarea id="prompt-input" rows="3">用户查询本月攻击趋势，要求折线图展示并给出一句分析。</textarea>
+        </label>
+
+        <div class="form-grid textareas">
+          <label class="field">
+            <span>renderHint (JSON，可选)</span>
+            <textarea id="render-hint-input" rows="12"></textarea>
+          </label>
+          <label class="field">
+            <span>dataResult (JSON)</span>
+            <textarea id="data-result-input" rows="12"></textarea>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="run-debug-btn" class="primary-btn" type="button">执行 /api/render/debug</button>
+          <button id="reset-sample-btn" class="ghost-btn" type="button">重置示例</button>
+          <span id="run-status" class="status-copy">尚未执行</span>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>执行流程</h2>
+        <p class="panel-desc">
+          调试顺序固定为：`Request Payload` -> `RenderPlan(LLM)` -> `RenderSpec` -> `OptionPatch(LLM)` -> `ChartOption` -> `Analysis(LLM)`。
+        </p>
+        <div id="flow-summary" class="flow-summary"></div>
+      </section>
+
+      <section class="panel">
+        <h2>结果预览</h2>
+        <div class="preview-stack">
+          <article class="preview-card">
+            <h3>最终图表</h3>
+            <div id="chart-host" class="chart-host"></div>
+          </article>
+          <article class="preview-card">
+            <h3>最终分析结论</h3>
+            <pre id="analysis-view" class="code-block"></pre>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>中间数据（按步骤）</h2>
+        <div class="result-stack">
+          <article class="result-card step-card">
+            <h3>Step 0 - Request Payload</h3>
+            <pre id="request-view" class="code-block"></pre>
+          </article>
+          <article class="result-card step-card">
+            <h3>Step 1 - RenderPlan（模型规划）</h3>
+            <pre id="render-plan-view" class="code-block"></pre>
+          </article>
+          <article class="result-card step-card">
+            <h3>Step 1.5 - Intent（兼容字段）</h3>
+            <p class="card-desc">
+              `intent` 不是独立调用模型得到的结果，而是由 `renderPlan` 映射出的兼容字段，供旧接口和后续逻辑复用。
+            </p>
+            <pre id="intent-view" class="code-block"></pre>
+          </article>
+          <article class="result-card step-card">
+            <h3>Step 2 - RenderSpec（字段绑定）</h3>
+            <pre id="render-spec-view" class="code-block"></pre>
+          </article>
+          <article class="result-card step-card">
+            <h3>Step 3 - OptionPatch（模型补丁）</h3>
+            <pre id="option-patch-view" class="code-block"></pre>
+          </article>
+          <article class="result-card step-card">
+            <h3>Step 4 - ChartOption（最终渲染配置）</h3>
+            <pre id="chart-option-view" class="code-block"></pre>
+          </article>
+          <article class="result-card step-card">
+            <h3>Step 5 - Warnings</h3>
+            <pre id="warnings-view" class="code-block"></pre>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>LLM 原始返回</h2>
+        <div id="trace-list" class="trace-list"></div>
+      </section>
+    </main>
+
+    <script src="./render-debug.js"></script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+[project]
+name = "smart-report"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.136.1",
+    "fastmcp>=3.2.4",
+    "langchain>=1.2.18",
+    "langchain-deepseek>=1.0.1",
+    "langchain-mcp-adapters>=0.2.2",
+    "langchain-openai>=1.2.1",
+    "langgraph>=1.1.10",
+    "loguru>=0.7.3",
+    "pydantic>=2.13.4",
+    "pytest>=9.0.3",
+    "python-dotenv>=1.2.2",
+]
