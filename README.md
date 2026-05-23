@@ -9,6 +9,9 @@ Smart Report MVP.
 - MCP 配置放在 [apps/mcp_client/mcp.json](./apps/mcp_client/mcp.json)。
 - LangChain 集成按能力域加载 tools，避免把全部 tools 绑定到同一个 Agent。
 
+example:
+![](example.png)
+
 ## Render Backend 位置
 
 图表渲染相关 FastAPI 后端主实现已迁移到 `apps/report_backend`。
